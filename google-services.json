@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "990952119143",
+    "project_id": "bring-eeb8e",
+    "storage_bucket": "bring-eeb8e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:990952119143:android:4f3b026ad2f1440cb42dc2",
+        "android_client_info": {
+          "package_name": "com.bring.localchat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAmychBLL1QmjJmUQaOXY1FUa9nkheP96s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

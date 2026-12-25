@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -4210,6 +4211,28 @@
           if (!isSilent) showToast('Itu kode perangkat Anda sendiri');
           return;
         }
+        // Anti-glare: jika sudah ada koneksi aktif 2-arah ke kode ini, langsung buka chatnya
+        const alreadyChat = state.chats.find(c =>
+          c.type === 'p2p' && (
+            (isBirthCode && c.birthCode && c.birthCode.replace(/\D/g, '') === clean) ||
+            (!isBirthCode && c.shortCode && c.shortCode.replace(/\D/g, '') === clean)
+          )
+        );
+        if (alreadyChat) {
+          const existingConn = peerConnections.get(alreadyChat.id);
+          if (existingConn && existingConn.open) {
+            alreadyChat.online = true;
+            clearPendingPairState();
+            if (!isSilent) {
+              state.activeChatId = alreadyChat.id;
+              closeModal();
+              renderChatList();
+              renderActiveChat();
+              showToast('Sudah terhubung dengan ' + alreadyChat.name);
+            }
+            return;
+          }
+        }
         if (!peerInstance || peerInstance.destroyed || peerInitState !== 'ready') {
           if (!isSilent) {
             setConnectBtnBusy(true);
@@ -4235,10 +4258,10 @@
           if (!isSilent) setConnectBtnBusy(true);
           pendingPairState.timer = setTimeout(() => {
             if (pendingPairState.active && !pendingPairState.silent) {
-              showToast('Koneksi timeout (12 dtk). Pastikan teman membuka Bring dan kedua status Online.');
+              showToast('Koneksi timeout (30 dtk). Cukup 1 perangkat yang menekan Hubungkan — koneksi sudah 2 arah.');
             }
             clearPendingPairState();
-          }, 12000);
+          }, 30000);
           const targetId = isBirthCode ? (TS_PREFIX + clean) : (PEER_PREFIX + clean);
           const displayCode = isBirthCode ? formatBirthDigits(clean) : formatShortCode(clean);
           if (!isSilent) showToast('Menghubungkan ke ' + displayCode + '…');
@@ -14670,3 +14693,4 @@ const candidate = (parsed && parsed.format === 'bringpack' && parsed.plugin) ? p
   </script>
 </body>
 </html>
+```
